@@ -1,0 +1,26 @@
+Đề 25. Ước lượng cường độ chịu nén của bê tông
+Mô tả. Phân tích ảnh hưởng liên quan của cấp phối và tuổi mẫu đến cường độ chịu nén. Đánh
+giá khả năng dự đoán trên cấp phối chưa xuất hiện trong huấn luyện.
+Nguồn dữ liệu. UCI · Concrete Compressive Strength
+Dữ liệu. Mỗi dòng là một phép thử. Dùng hàm lượng xi măng, xỉ, tro bay, nước, phụ gia, cốt
+liệu thô và mịn, tuổi mẫu và cường độ chịu nén tính bằng MPa.
+Khảo sát và tiền xử lý. Kiểm tra đơn vị, mẫu trùng, phân bố tuổi và thành phần bằng 0. Tạo tỷ
+lệ nước trên tổng chất kết dính khi mẫu số dương. Vẽ ít nhất 5 biểu đồ về cường độ, tuổi, nước,
+xi măng và tỷ lệ nước trên chất kết dính.
+Luật kết hợp. Rời rạc hóa tuổi và thành phần cấp phối. So sánh Apriori và FP-Growth, mô tả
+tối đa 5 luật có ý nghĩa bằng Support, Confidence và Lift.
+Phân cụm. So sánh K-Means và DBSCAN trên cấp phối chuẩn hóa, không dùng cường độ.
+Báo cáo số cụm, tỷ lệ nhiễu và Silhouette khi hợp lệ. Đối chiếu phân bố cường độ theo nhóm
+tuổi sau phân cụm.
+Phân lớp. Chia cường độ thành ba mức bằng các phân vị 1/3 và 2/3 của tập huấn luyện. So sánh
+Decision Tree và Random Forest, loại cường độ khỏi đầu vào. Báo cáo Accuracy, Precision,
+Recall và F1 macro cùng ma trận nhầm lẫn.
+Hồi quy. So sánh Linear Regression và Ridge Regression với dự báo trung vị. Dùng cùng tập
+kiểm tra như phân lớp. Gom các dòng cùng cấp phối vào cùng một tập, xác định nhóm theo bảy
+hàm lượng vật liệu, không dùng tuổi và cường độ để định danh nhóm. Báo cáo MAE, RMSE và
+R2.
+Kho dữ liệu và OLAP. Dùng các chiều nhóm tuổi, nhóm tỷ lệ nước trên chất kết dính và nhóm
+thành phần khoáng. Tính số mẫu, cường độ trung bình và độ lệch chuẩn. Thực hiện Roll-up,
+Drill-down, Slice, Dice và Pivot.
+Kết luận. Phân tích sai số theo tuổi và cấp phối, đề xuất 3 hướng cải thiện. Kết quả có mục đích
+học tập và cần kiểm chứng thực nghiệm trước khi áp dụng trong thiết kế.

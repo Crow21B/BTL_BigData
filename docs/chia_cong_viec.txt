@@ -1,0 +1,48 @@
+BÀI TẬP LỚN ĐỀ 25. CHIA PHẦN CODE CHO 2 NGƯỜI
+Báo cáo: mỗi người tự viết, không chia trong file này.
+
+============================================================
+NGƯỜI A (tôi): 6 phần, chuẩn bị dữ liệu và mô hình dự đoán
+============================================================
+1. 01_clean.py           -> data_clean.csv, kiem_tra_du_lieu.csv
+   Xong khi: đã kiểm tra đơn vị, dòng trùng, tuổi, giá trị 0.
+2. 02_features.py        -> data_features.csv
+   Xong khi: có wb, mix_id, age_group, wb_group, mineral_group.
+3. 04_split.py           -> data_split.csv
+   Xong khi: không cấp phối nào nằm ở cả train và test.
+4. 05_regression.py      -> pred_regression.csv, metrics_regression.csv, hình dự đoán so với thực tế
+   Xong khi: so sánh trung vị, Linear, Ridge bằng MAE, RMSE, R2.
+5. 06_classification.py  -> pred_classification.csv, metrics_classification.csv, 2 ma trận nhầm lẫn
+   Xong khi: có 4 độ đo cho Decision Tree và Random Forest.
+6. 07_errors.py          -> errors_*.csv
+   Xong khi: có sai số theo tuổi, N/CKD, nhóm khoáng.
+
+============================================================
+NGƯỜI B: 4 phần, phân tích mô tả
+============================================================
+1. 03_eda.py             -> hình trong figures/
+   Cần: data_features.csv. Xong khi: ít nhất 5 biểu đồ.
+2. 08_clustering.py      -> cluster_*.csv, hình Elbow, Silhouette, k-distance, boxplot
+   Cần: data_features.csv. Xong khi: có số cụm, tỷ lệ nhiễu, Silhouette, cường độ theo cụm và tuổi.
+3. 09_rules.py           -> rules.csv, rules_so_sanh.csv
+   Cần: data_split.csv. Xong khi: đã so sánh Apriori, FP-Growth và chọn tối đa 5 luật.
+4. 10_olap.py            -> concrete_dw.db, olap_*.csv
+   Cần: data_features.csv. Xong khi: đủ Roll-up, Drill-down, Slice, Dice, Pivot.
+
+============================================================
+THỨ TỰ LÀM
+============================================================
+Đợt 1: A làm 01, 02 rồi gửi B (code và data_features.csv).
+Đợt 2: A làm 04 và gửi data_split.csv cho B. Cùng lúc đó B làm 03, 08, 10.
+Đợt 3: A làm 05, 06, 07. B làm 09.
+Đợt 4: ghép code vào một thư mục, chạy lại từ 01 đến 10 trên một máy, rồi gửi
+       cả outputs/ và figures/ cho hai người để mỗi người viết báo cáo.
+
+============================================================
+QUY ƯỚC CHUNG
+============================================================
+- Không tự đổi tên file, tên cột. Nếu cần đổi thì báo người kia.
+- random_state = 42, CSV dùng utf-8-sig.
+- Sửa 01, 02 hoặc 04 thì báo người kia chạy lại các bước phía sau.
+- Mỗi người đọc qua code của người kia để giải thích được trong báo cáo và khi bị hỏi.
+- Một người hỏi giảng viên: luật kết hợp có được đưa mức cường độ vào không.

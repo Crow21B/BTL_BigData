@@ -1,0 +1,13 @@
+# Môi trường ảo
+.venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# File tạm / hệ điều hành
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
